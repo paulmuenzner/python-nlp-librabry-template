@@ -1,0 +1,233 @@
+
+# **Python Utility Function Library**
+
+## **1. Text Processing Utilities (40+)**
+
+1. `normalize_text(text)` – Lowercase, remove punctuation, normalize unicode.
+2. `clean_whitespace(text)` – Remove extra spaces and newlines.
+3. `tokenize_text(text)` – Split text into tokens.
+4. `split_text_into_sentences(text)` – Split text into sentences.
+5. `truncate_text(text, max_length)` – Limit text to max chars/tokens.
+6. `remove_stopwords(tokens)` – Remove common stopwords.
+7. `stem_tokens(tokens)` – Apply stemming.
+8. `lemmatize_tokens(tokens)` – Apply lemmatization.
+9. `replace_text_patterns(text, pattern_dict)` – Replace regex patterns.
+10. `text_to_lower(text)` – Convert to lowercase.
+11. `text_to_upper(text)` – Convert to uppercase.
+12. `count_words(text)` – Count words.
+13. `count_tokens(text, tokenizer)` – Count tokens.
+14. `split_text_by_token_limit(text, tokenizer, max_tokens)` – Split long text.
+15. `merge_text_chunks(chunks)` – Combine chunked text.
+16. `remove_non_ascii(text)` – Remove non-ASCII chars.
+17. `remove_numeric_tokens(tokens)` – Remove numeric tokens.
+18. `remove_special_characters(text)` – Remove symbols/punctuation.
+19. `normalize_unicode(text)` – Unicode normalization.
+20. `replace_multiple_spaces(text)` – Collapse multiple spaces.
+21. `text_contains_keywords(text, keywords)` – True if text contains any keyword.
+22. `extract_keywords(text, top_n)` – Extract top N keywords.
+23. `split_text_on_delimiters(text, delimiters)` – Split on multiple delimiters.
+24. `truncate_tokens(tokens, max_tokens)` – Limit token list size.
+25. `join_tokens(tokens)` – Convert tokens back to string.
+26. `remove_short_tokens(tokens, min_length=2)` – Remove very short tokens.
+27. `remove_long_tokens(tokens, max_length=20)` – Remove very long tokens.
+28. `text_to_sentences_with_tokens(text, tokenizer)` – Sentence tokenization with tokens.
+29. `replace_synonyms(tokens, synonym_dict)` – Replace words with synonyms.
+30. `remove_duplicates_from_tokens(tokens)` – Deduplicate tokens.
+31. `count_unique_tokens(tokens)` – Number of unique tokens.
+32. `reverse_text(text)` – Reverse text string.
+33. `text_contains_only_alpha(text)` – True if text has only letters.
+34. `split_text_by_length(text, length)` – Split text by fixed length.
+35. `remove_html_tags(text)` – Strip HTML content.
+36. `remove_urls(text)` – Strip URLs.
+37. `remove_email_addresses(text)` – Strip email addresses.
+38. `normalize_quotes(text)` – Convert quotes to standard format.
+39. `expand_contractions(text)` – Expand “don’t” → “do not”.
+40. `detect_language(text)` – Detect language of text (requires langdetect).
+
+---
+
+## **2. Batching & Chunking Utilities (30+)**
+
+41. `chunk_list(data, chunk_size)` – Split list into chunks.
+42. `batch_generator(data, batch_size)` – Lazy batch iterator.
+43. `batch_texts_for_embedding(texts, tokenizer, max_tokens, batch_size)` – Tokenized batches.
+44. `aggregate_chunk_embeddings(chunk_embeddings, method="mean")` – Merge embeddings.
+45. `split_long_articles(texts, max_tokens, tokenizer)` – Split articles into chunks.
+46. `flatten_nested_list(nested_list)` – Flatten nested lists.
+47. `dynamic_batch_generator(data, batch_token_limit, tokenizer)` – Batch by token count.
+48. `group_items_by_size(items, max_size)` – Group items without exceeding size.
+49. `sliding_window_chunks(text, window_size, step_size, tokenizer)` – Overlapping chunks.
+50. `pad_batches_to_same_length(batch_sequences, pad_token)` – Pad sequences.
+51. `batch_iter_with_progress(data, batch_size)` – Batch iterator with progress.
+52. `split_list_into_n_parts(data, n)` – Divide list into N parts.
+53. `interleave_batches(batches)` – Interleave multiple batches.
+54. `reverse_batch_order(batch)` – Reverse order of batch elements.
+55. `shuffle_batches(batches)` – Shuffle batch order.
+56. `compute_batch_lengths(batch)` – Token count per batch element.
+57. `sort_batch_by_length(batch, tokenizer)` – Sort batch by length.
+58. `pad_texts_for_model(texts, tokenizer, max_length, pad_token_id)` – Model padding.
+59. `merge_batch_results(batch_results)` – Combine batch outputs.
+60. `generate_chunk_ids_for_texts(texts, tokenizer, max_tokens)` – Generate IDs for chunks.
+
+---
+
+## **3. Math & Vector Utilities (40+)**
+
+61. `normalize_vector(vec)` – Unit vector.
+62. `compute_cosine_similarity(vec1, vec2)` – Cosine similarity.
+63. `compute_euclidean_distance(vec1, vec2)` – Euclidean distance.
+64. `cosine_similarity_matrix(embeddings)` – Pairwise similarity.
+65. `find_most_similar(embedding, embeddings, top_n=5)` – Top-N matches.
+66. `compute_mean_vector(vectors)` – Average vector.
+67. `compute_max_vector(vectors)` – Max pooling vector.
+68. `min_max_scale(values)` – Scale to 0–1.
+69. `standard_deviation(values)` – Standard deviation.
+70. `mean(values)` – Arithmetic mean.
+71. `median(values)` – Median.
+72. `vector_add(vec1, vec2)` – Element-wise addition.
+73. `vector_subtract(vec1, vec2)` – Element-wise subtraction.
+74. `vector_dot(vec1, vec2)` – Dot product.
+75. `vector_norm(vec)` – L2 norm.
+76. `normalize_matrix_rows(matrix)` – Normalize 2D array rows.
+77. `compute_pairwise_distances(matrix1, matrix2)` – Distance matrix.
+78. `aggregate_vectors_by_weight(vectors, weights)` – Weighted sum.
+79. `top_k_indices(array, k)` – Indices of top-k values.
+80. `top_k_values(array, k)` – Top-k values.
+81. `batch_cosine_similarity(batch1, batch2)` – Cosine similarity for batches.
+82. `compute_similarity_to_reference_matrix(embeddings, reference_embedding)` – Vector vs reference.
+83. `rank_vectors_by_similarity(reference_vec, vectors)` – Return ranked indices.
+84. `filter_vectors_by_threshold(vectors, threshold)` – Keep vectors above threshold.
+85. `aggregate_cluster_embeddings(cluster_embeddings, method="mean")` – Merge cluster embeddings.
+86. `normalize_embeddings_matrix(matrix)` – Row-normalize.
+87. `merge_similarity_matrices(matrices)` – Combine matrices.
+88. `compute_pairwise_cosine_threshold(matrix, threshold)` – Pairs above threshold.
+89. `compute_top_k_similar_pairs(embeddings, k)` – Top-k pairs similarity.
+90. `distance_to_similarity(distance_array)` – Convert distance to similarity.
+
+---
+
+## **4. Embedding / NLP Utilities (40+)**
+
+91. `generate_embeddings(texts, model, batch_size=8, device="cpu")` – Compute embeddings.
+92. `compute_article_similarity(article1, article2, model)` – Cosine similarity.
+93. `compare_articles_batch(articles, model)` – Pairwise similarity.
+94. `find_similar_articles(target_embedding, embeddings, top_n=5)` – Closest articles.
+95. `embedding_distance_matrix(embeddings)` – Full matrix.
+96. `filter_similar_articles_by_threshold(articles, embeddings, threshold=0.8)` – Similar articles.
+97. `aggregate_embeddings_by_chunk(text_chunks, model, batch_size=8)` – Merge chunk embeddings.
+98. `embed_texts_with_device(texts, model, batch_size=16, device="cuda")` – GPU embedding.
+99. `token_count_for_batch(texts, tokenizer)` – Tokens per batch.
+100. `compute_similarity_to_reference(embeddings, reference_embedding)` – Similarity vs reference.
+101. `rank_articles_by_similarity(target_embedding, embeddings)` – Return ranking.
+102. `group_articles_by_similarity(embeddings, threshold)` – Cluster similar.
+103. `cosine_threshold_filter(embedding_pairs, threshold)` – Filter pairs.
+104. `chunked_embedding_pipeline(texts, model, tokenizer, max_tokens, batch_size)` – Chunked pipeline.
+105. `parallel_embedding_computation(text_batches, model, device, num_threads)` – Parallel embedding.
+106. `compute_batch_cosine_similarity(batch1, batch2)` – Cosine for batches.
+107. `stream_embeddings_from_iterator(iterator, model, batch_size)` – Lazy embedding.
+108. `compute_article_clusters_by_similarity(embeddings, threshold)` – Clustering.
+109. `assign_articles_to_clusters(texts, embeddings, threshold)` – Map articles to clusters.
+110. `compute_top_n_matches(text_embeddings, corpus_embeddings, n)` – Top-N matches.
+111. `merge_embedding_dicts(dict_list)` – Merge embedding dictionaries.
+112. `map_texts_to_embeddings(texts, embeddings)` – Return dict {text: embedding}.
+113. `split_dict_values_into_batches(data_dict, batch_size)` – Batch dict values.
+114. `convert_embedding_dict_to_matrix(embedding_dict)` – Dict → matrix.
+115. `batch_similarity_search(query_embeddings, corpus_embeddings, top_k)` – Efficient search.
+116. `filter_duplicates_by_embedding(embeddings, threshold=0.9)` – Remove duplicates.
+117. `merge_similar_texts(texts, embeddings, threshold=0.85)` – Merge texts.
+118. `extract_top_n_clusters(embeddings, n_clusters)` – Cluster embeddings.
+119. `compute_similarity_scores_batch(queries, corpus_embeddings)` – Batch similarity scores.
+120. `aggregate_text_embeddings_weighted(texts, embeddings, weights)` – Weighted aggregation.
+
+---
+
+## **5. CPU / GPU Utilities (20+)**
+
+121. `set_torch_threads(n_threads)` – Set CPU threads.
+122. `get_device()` – "cuda" if GPU available.
+123. `move_model_to_device(model, device)` – Move model.
+124. `estimate_gpu_memory(model)` – VRAM estimate.
+125. `measure_execution_time(func, *args, **kwargs)` – Runtime.
+126. `profile_memory_usage(func, *args, **kwargs)` – Track memory.
+127. `batch_embedding_on_gpu(texts, model, batch_size, device)` – GPU batch.
+128. `dynamic_batch_size_for_gpu(model, device, max_tokens)` – Suggest batch size.
+129. `check_cuda_available()` – True if GPU ready.
+130. `force_gc()` – Force garbage collection.
+131. `convert_tensor_to_numpy(tensor)` – Tensor → NumPy.
+132. `pin_memory_for_loader(loader)` – Pin memory.
+133. `clear_cuda_cache()` – Free GPU memory.
+134. `estimate_embedding_time(num_texts, batch_size, avg_batch_time)` – Predict runtime.
+135. `split_large_matrix_for_gpu(matrix, num_splits)` – GPU chunking.
+136. `merge_large_embedding_results(results_list)` – Merge GPU results
+
+
+.
+137. `normalize_large_embedding_matrix(matrix, chunk_size)` – Normalize in chunks.
+138. `parallel_compute_embeddings(text_batches, model, device)` – Multi-threaded GPU.
+139. `adaptive_batch_embedding(texts, model, tokenizer, device, max_vram)` – Dynamic batch size.
+140. `compute_memory_safe_cosine_matrix(embeddings, batch_size)` – Large matrix safe.
+
+---
+
+## **6. Miscellaneous Utilities (20+)**
+
+141. `sanitize_string_for_dict_key(s)` – Safe key.
+142. `shuffle_list(data)` – Random shuffle.
+143. `split_list_by_ratio(data, ratio)` – Split list.
+144. `retry_on_exception(func, retries=3, delay=1)` – Retry.
+145. `flatten_dict_values(nested_dict)` – Flatten dict.
+146. `convert_list_to_numpy_matrix(list_of_vectors)` – List → NumPy.
+147. `batch_iterator(iterable, batch_size)` – Lazy batch iterator.
+148. `merge_embeddings_dict(emb_dict_list)` – Merge dicts.
+149. `filter_vectors_by_threshold(vectors, threshold)` – Filter vectors.
+150. `compute_top_k_similar_pairs(embeddings, k)` – Top-k pairs.
+151. `calculate_chunk_offsets(text, max_tokens, tokenizer)` – Start/end indices.
+152. `generate_chunk_ids(texts, max_tokens, tokenizer)` – IDs for chunks.
+153. `combine_embedding_dicts(dict_list)` – Merge dicts.
+154. `map_texts_to_embeddings(texts, embeddings)` – Text→embedding mapping.
+155. `split_dict_values_into_batches(data_dict, batch_size)` – Batch dict values.
+156. `rank_vectors_by_similarity(reference_vec, vectors)` – Ranking.
+157. `normalize_embeddings_matrix(matrix)` – Row-normalize.
+158. `compute_pairwise_cosine_threshold(matrix, threshold)` – Pairs above threshold.
+159. `aggregate_text_embeddings_weighted(texts, embeddings, weights)` – Weighted average.
+160. `compute_similarity_scores_batch(queries, corpus_embeddings)` – Batch similarity.
+161. `find_duplicates_by_embedding(embeddings, threshold=0.9)` – Identify duplicates.
+162. `merge_similar_texts(texts, embeddings, threshold=0.85)` – Combine similar texts.
+163. `extract_top_n_clusters(embeddings, n_clusters)` – Cluster embeddings.
+164. `stream_embeddings_from_iterator(iterator, model, batch_size)` – Lazy embedding generation.
+165. `save_embeddings_to_dict(texts, embeddings)` – Create text→embedding dict.
+166. `load_embeddings_from_dict(embedding_dict)` – Extract texts and embeddings.
+167. `compute_similarity_matrix_incremental(embeddings, batch_size)` – Large matrix in chunks.
+168. `merge_similarity_matrices(matrices)` – Combine multiple matrices.
+169. `compute_article_clusters_by_similarity(embeddings, threshold)` – Cluster articles.
+170. `dynamic_token_batching(texts, tokenizer, max_tokens)` – Split dynamically.
+171. `assign_articles_to_clusters(texts, embeddings, threshold)` – Map to clusters.
+172. `compute_top_n_matches(text_embeddings, corpus_embeddings, n)` – Top-N per query.
+173. `parallel_embedding_computation(text_batches, model, device, num_threads)` – Multi-threaded.
+174. `estimate_total_embedding_time(num_texts, batch_size, avg_time_per_batch)` – Runtime estimate.
+175. `convert_embedding_dict_to_matrix(embedding_dict)` – Dict → matrix.
+176. `batch_similarity_search(query_embeddings, corpus_embeddings, top_k)` – Efficient search.
+177. `aggregate_cluster_embeddings(cluster_embeddings, method="mean")` – Merge clusters.
+178. `filter_articles_by_cluster(cluster_ids, target_cluster)` – Filter cluster.
+179. `sort_articles_by_similarity_to_target(articles, embeddings, target_embedding)` – Rank articles.
+180. `compute_batch_cosine_similarity(batch1, batch2)` – Cosine similarity batches.
+181. `normalize_large_embedding_matrix(matrix, chunk_size)` – Normalize in chunks.
+182. `split_large_matrix_for_gpu(matrix, num_splits)` – Split for GPU.
+183. `merge_large_embedding_results(results_list)` – Merge results.
+184. `adaptive_batch_embedding(texts, model, tokenizer, device, max_vram)` – Adaptive batch size.
+185. `compute_memory_safe_cosine_matrix(embeddings, batch_size)` – Safe large cosine matrix.
+186. `flatten_nested_embeddings(nested_list)` – Flatten nested embeddings.
+187. `merge_embedding_results_in_order(results_list)` – Merge keeping order.
+188. `compute_similarity_percentile(embeddings, percentile)` – Similarity threshold by percentile.
+189. `split_embeddings_by_threshold(embeddings, threshold)` – Split into high/low similarity.
+190. `merge_embeddings_by_similarity(embeddings, threshold)` – Merge close embeddings.
+191. `assign_chunk_ids_to_texts(texts, tokenizer, max_tokens)` – IDs for chunked texts.
+192. `convert_vectors_to_float32(vectors)` – Convert to float32.
+193. `convert_vectors_to_float16(vectors)` – Convert to float16.
+194. `pad_embeddings_to_max_length(embeddings, max_length)` – Pad embeddings.
+195. `trim_embeddings_to_max_length(embeddings, max_length)` – Trim embeddings.
+196. `filter_embeddings_by_length(embeddings, min_length)` – Filter by length.
+197. `sort_embeddings_by_length(embeddings)` – Sort by length.
+198. `split_embeddings_into_batches(embeddings, batch_size)` – Split list of embeddings.
+199. `merge_similarity_scores(score_batches)` – Merge batch similarity scores.
+200. `compute_average_similarity_per_cluster(embeddings, cluster_ids)` – Avg similarity per cluster.
